@@ -20,14 +20,14 @@ local function new_note(opts)
 end
 
 local function new_meeting()
-    local time = vim.fn.input("time (hh:mm): ")
+    local time = vim.fn.input("Time (hh:mm): ")
     local hour, minute = time:match("^(%d%d?):(%d%d)$")
     if not hour then
-        vim.notify("invalid time: " .. time, vim.log.levels.ERROR)
+        vim.notify("Invalid time: " .. time, vim.log.levels.ERROR)
         return
     end
 
-    local title = input("title: ")
+    local title = input("Title: ")
     if not title then
         return
     end
@@ -40,14 +40,14 @@ local function new_meeting()
 end
 
 local function new_plain()
-    local title = input("title: ")
+    local title = input("Title: ")
     if title then
         new_note({ title = title })
     end
 end
 
 local function new_person()
-    local name = input("name (first name surname): ")
+    local name = input("Name (first name surname): ")
     if name then
         new_note({ dir = "rolodex", title = name })
     end
@@ -72,7 +72,7 @@ local function new_training()
 end
 
 local function new_session(type, series)
-    local title = input("title: ")
+    local title = input("Title: ")
     if not title then
         return
     end
@@ -82,7 +82,7 @@ local function new_session(type, series)
         local util = require("zk.util")
         local root = util.notebook_root(util.resolve_notebook_path(0))
         if not root then
-            vim.notify("no zk notebook found", vim.log.levels.ERROR)
+            vim.notify("No zk notebook found", vim.log.levels.ERROR)
             return
         end
         dir = dir
@@ -122,7 +122,7 @@ end
 local function pick_series(callback)
     local items = list_series()
     if #items == 0 then
-        local series = input("series title: ")
+        local series = input("Series title: ")
         if series then
             callback(series)
         end
@@ -131,9 +131,9 @@ local function pick_series(callback)
 
     local new = "[new series]"
     table.insert(items, new)
-    vim.ui.select(items, { prompt = "series:" }, function(choice)
+    vim.ui.select(items, { prompt = "Series:" }, function(choice)
         if choice == new then
-            choice = input("series title: ")
+            choice = input("Series title: ")
         end
         if choice then
             callback(choice)
@@ -144,7 +144,7 @@ end
 local function pick_session()
     vim.ui.select(
         { "standalone", "series" },
-        { prompt = "type:" },
+        { prompt = "Type:" },
         function(type)
             if type == "standalone" then
                 new_session(type)
