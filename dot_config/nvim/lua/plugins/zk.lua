@@ -60,6 +60,17 @@ local function new_daily()
     new_note({ dir = "journal/daily", title = title:lower() })
 end
 
+local function new_training()
+    local title = os.date("%A, %B ")
+        .. tonumber(os.date("%d"))
+        .. os.date(", %Y")
+    new_note({
+        dir = "journal/training",
+        title = title:lower(),
+        template = "training.md",
+    })
+end
+
 local function new_session(type, series)
     local title = input("title: ")
     if not title then
@@ -159,3 +170,4 @@ map("<leader>zm", new_meeting)
 map("<leader>zn", new_plain)
 map("<leader>zp", new_person)
 map("<leader>zs", pick_session)
+map("<leader>zw", new_training)
