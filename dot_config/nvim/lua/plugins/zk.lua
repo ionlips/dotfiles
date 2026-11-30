@@ -57,7 +57,7 @@ local function new_daily()
     local title = os.date("%A, %B ")
         .. tonumber(os.date("%d"))
         .. os.date(", %Y")
-    new_note({ dir = "journal/daily", title = title:lower() })
+    new_note({ dir = "journal/daily", title = title })
 end
 
 local function new_training()
@@ -66,7 +66,7 @@ local function new_training()
         .. os.date(", %Y")
     new_note({
         dir = "journal/training",
-        title = title:lower(),
+        title = title,
         template = "training.md",
     })
 end
