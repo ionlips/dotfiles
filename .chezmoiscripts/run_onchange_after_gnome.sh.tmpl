@@ -17,7 +17,7 @@ wm=/org/gnome/desktop/wm/keybindings
 dconf write $pop/tile-by-default true
 dconf write $pop/mouse-cursor-follows-active-window true
 dconf write /org/gnome/mutter/dynamic-workspaces false
-dconf write /org/gnome/desktop/wm/preferences/num-workspaces 12
+dconf write /org/gnome/desktop/wm/preferences/num-workspaces 10
 dconf write /org/gnome/mutter/workspaces-only-on-primary true
 
 # [gaps]
@@ -29,6 +29,11 @@ dconf write /org/gnome/shell/extensions/dash-to-dock/hot-keys false
 
 for i in $(seq 1 9); do
     dconf write $shell/switch-to-application-$i "@as []"
+done
+
+for i in $(seq 1 12); do
+    dconf write $wm/switch-to-workspace-$i "@as []"
+    dconf write $wm/move-to-workspace-$i "@as []"
 done
 
 for k in home www terminal email; do
@@ -44,17 +49,15 @@ dconf write $wm/toggle-maximized "@as []"
 
 # [mode.main.binding]
 dconf write $wm/switch-to-workspace-1 "['<Super>1']"
-dconf write $wm/switch-to-workspace-2 "['<Super>4']"
-dconf write $wm/switch-to-workspace-3 "['<Super>5']"
-dconf write $wm/switch-to-workspace-4 "['<Super>a']"
-dconf write $wm/switch-to-workspace-5 "['<Super>b']"
-dconf write $wm/switch-to-workspace-6 "['<Super>f']"
-dconf write $wm/switch-to-workspace-7 "['<Super>m', '<Super>c']"
-dconf write $wm/switch-to-workspace-8 "['<Super>p']"
-dconf write $wm/switch-to-workspace-9 "['<Super>r']"
-dconf write $wm/switch-to-workspace-10 "['<Super>s']"
-dconf write $wm/switch-to-workspace-11 "['<Super>t']"
-dconf write $wm/switch-to-workspace-12 "['<Super>v']"
+dconf write $wm/switch-to-workspace-2 "['<Super>a']"
+dconf write $wm/switch-to-workspace-3 "['<Super>b']"
+dconf write $wm/switch-to-workspace-4 "['<Super>c', '<Super>e']"
+dconf write $wm/switch-to-workspace-5 "['<Super>f']"
+dconf write $wm/switch-to-workspace-6 "['<Super>m']"
+dconf write $wm/switch-to-workspace-7 "['<Super>p']"
+dconf write $wm/switch-to-workspace-8 "['<Super>r']"
+dconf write $wm/switch-to-workspace-9 "['<Super>t']"
+dconf write $wm/switch-to-workspace-10 "['<Super>v']"
 
 dconf write $pop/focus-left "['<Super>Left', '<Super>KP_Left', '<Super>h']"
 dconf write $pop/focus-down "['<Super>Down', '<Super>KP_Down', '<Super>j']"
@@ -62,11 +65,9 @@ dconf write $pop/focus-up "['<Super>Up', '<Super>KP_Up', '<Super>k']"
 dconf write $pop/focus-right "['<Super>Right', '<Super>KP_Right', '<Super>l']"
 
 dconf write $wm/move-to-workspace-1 "['<Super><Shift>1']"
-dconf write $wm/move-to-workspace-2 "['<Super><Shift>4']"
-dconf write $wm/move-to-workspace-3 "['<Super><Shift>5']"
-dconf write $wm/move-to-workspace-5 "['<Super><Shift>b']"
-dconf write $wm/move-to-workspace-6 "['<Super><Shift>f']"
-dconf write $wm/move-to-workspace-11 "['<Super><Shift>t']"
+dconf write $wm/move-to-workspace-3 "['<Super><Shift>b']"
+dconf write $wm/move-to-workspace-5 "['<Super><Shift>f']"
+dconf write $wm/move-to-workspace-9 "['<Super><Shift>t']"
 
 dconf write $pop/tile-move-left-global "['<Super><Shift>h']"
 dconf write $pop/tile-move-down-global "['<Super><Shift>j']"
@@ -81,14 +82,14 @@ dconf write $wm/toggle-fullscreen "['<Super><Shift>z']"
 
 # [[on-window-detected]]
 dconf write /org/gnome/shell/extensions/auto-move-windows/application-list "[
-    'proton-mail.desktop:7',
-    'proton.vpn.app.gtk.desktop:12',
-    'org.gnome.Nautilus.desktop:6',
-    'com.mitchellh.ghostty.desktop:11',
-    'spotify.desktop:10',
-    'todoist_todoist.desktop:9',
-    'proton-pass.desktop:8',
-    'anki.desktop:4',
-    'firefox_firefox.desktop:5'
+    'proton-mail.desktop:4',
+    'proton.vpn.app.gtk.desktop:10',
+    'org.gnome.Nautilus.desktop:5',
+    'com.mitchellh.ghostty.desktop:9',
+    'spotify.desktop:6',
+    'todoist_todoist.desktop:8',
+    'proton-pass.desktop:7',
+    'anki.desktop:2',
+    'firefox_firefox.desktop:3'
 ]"
 {{ end -}}
