@@ -98,6 +98,28 @@ url = "https://github.com/google/yamlfmt/releases/download/v0.21.0/yamlfmt_0.21.
 {{- end }}
 
 {{ if not .remote -}}
+[".local/bin/fzf"]
+executable = true
+path = "fzf"
+type = "archive-file"
+
+{{ if eq .chezmoi.os "darwin" -}}
+url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darwin_arm64.tar.gz"
+{{- else -}}
+url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz"
+{{- end }}
+
+[".local/bin/tree-sitter"]
+decompress = "gzip"
+executable = true
+type = "file"
+
+{{ if eq .chezmoi.os "darwin" -}}
+url = "https://github.com/tree-sitter/tree-sitter/releases/download/v0.27.2/tree-sitter-macos-arm64.gz"
+{{- else -}}
+url = "https://github.com/tree-sitter/tree-sitter/releases/download/v0.27.2/tree-sitter-linux-x64.gz"
+{{- end }}
+
 [".local/bin/zk"]
 executable = true
 path = "zk"
