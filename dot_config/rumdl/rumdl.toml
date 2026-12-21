@@ -3,3 +3,9 @@ code-blocks = false
 headings = false
 line-length = 79
 tables = false
+
+[MD030]
+ol-multi = 2
+ol-single = 2
+ul-multi = 3
+ul-single = 3
